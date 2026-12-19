@@ -1,0 +1,61 @@
+{
+  "name": "aether",
+  "productName": "Aether",
+  "version": "1.0.0",
+  "description": "A private, real-time computer-use agent. Quiet, precise, local-first.",
+  "main": "dist/main.js",
+  "author": "Aether",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "start": "npm run build && electron .",
+    "dev": "npm run build && electron . --dev",
+    "demo": "npm run build && electron . --demo",
+    "demo:live": "npm run build && electron . --demo-live",
+    "selftest": "npm run build && electron . --selftest --exit",
+    "selftest:model": "npm run build && electron . --selftest --model --exit",
+    "dist": "npm run build && electron-builder",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "dependencies": {
+    "@nut-tree-fork/nut-js": "^4.2.6",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.2"
+  },
+  "build": {
+    "appId": "app.aether.steward",
+    "productName": "Aether",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/@nut-tree-fork/**"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.productivity",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Aether listens for your spoken commands.",
+        "NSAppleEventsUsageDescription": "Aether controls applications on your behalf."
+      }
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  }
+}

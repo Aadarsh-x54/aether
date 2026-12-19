@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self' blob: mediastream:" />
+    <title>Aether</title>
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="command.css" />
+  </head>
+  <body>
+    <div class="bar" id="bar" data-phase="idle">
+      <div class="glass">
+        <div class="accent"></div>
+        <div class="row">
+          <span class="orb" id="orb"><span class="core"></span></span>
+          <input id="input" type="text" spellcheck="false" autocomplete="off" placeholder="What would you like?" />
+          <span class="task" id="task"></span>
+          <span class="hint" id="hint">esc</span>
+          <button class="stop" id="stopBtn" title="Stop (Esc)">Stop</button>
+        </div>
+        <div class="status" id="status"><span id="statusText"></span><span class="provider" id="provider"></span></div>
+      </div>
+    </div>
+    <script src="command.js"></script>
+  </body>
+</html>

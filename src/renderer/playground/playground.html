@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'" />
+    <title>Notes — Aether Playground</title>
+    <link rel="stylesheet" href="playground.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside>
+        <div class="brand">Notes</div>
+        <button id="newNote" class="btn primary">New note</button>
+        <div class="listHead">All notes <span id="count"></span></div>
+        <div id="listBox" class="listBox"><ul id="list"></ul></div>
+      </aside>
+      <main>
+        <div id="empty" class="empty">Select a note, or create a new one.</div>
+        <form id="editor" class="editor" hidden>
+          <input id="title" placeholder="Title" autocomplete="off" />
+          <textarea id="body" placeholder="Write something…"></textarea>
+          <div class="row">
+            <label for="priority">Priority</label>
+            <input id="priority" type="range" min="0" max="100" value="20" />
+            <span id="priorityVal">20</span>
+          </div>
+          <div class="row end">
+            <button type="button" id="save" class="btn primary">Save note</button>
+          </div>
+        </form>
+        <div id="toast" class="toast"></div>
+        <div id="targets" class="targets" hidden>
+          <button id="target" class="target">Target</button>
+        </div>
+        <pre id="report" class="report" hidden></pre>
+      </main>
+    </div>
+    <script src="playground.js"></script>
+  </body>
+</html>

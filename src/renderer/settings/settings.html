@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'" />
+    <title>Aether</title>
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="settings.css" />
+  </head>
+  <body>
+    <header class="titlebar">
+      <span class="wordmark small">Aether</span>
+      <button class="close" id="close" aria-label="Close" title="Close">
+        <svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 1l8 8M9 1l-8 8" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" /></svg>
+      </button>
+    </header>
+
+    <!-- First run -->
+    <section class="welcome" id="welcome" hidden>
+      <div class="welcome-inner">
+        <div class="ring"></div>
+        <h1 class="wordmark">Aether</h1>
+        <p class="lede">A quiet steward for your machine.</p>
+        <div class="survey" id="survey">
+          <div class="survey-row"><span>Machine</span><b id="hwMachine">—</b></div>
+          <div class="survey-row"><span>Graphics</span><b id="hwGpu">—</b></div>
+          <div class="survey-row"><span>Local models</span><b id="hwOllama">Looking…</b></div>
+          <div class="survey-row"><span>Suggested</span><b id="hwSuggest">—</b></div>
+        </div>
+        <button class="primary" id="begin">Begin</button>
+      </div>
+    </section>
+
+    <main class="prefs" id="prefs">
+      <section>
+        <h2>Mode</h2>
+        <p class="note">Where Aether thinks. Local Only never sends your screen anywhere.</p>
+        <div class="segmented" id="mode" role="radiogroup">
+          <button data-v="local" role="radio">Local Only</button>
+          <button data-v="hybrid" role="radio">Hybrid</button>
+          <button data-v="cloud" role="radio">Cloud Fast</button>
+          <span class="thumb"></span>
+        </div>
+        <p class="chain" id="chain"></p>
+      </section>
+
+      <section>
+        <h2>Local</h2>
+        <div class="field">
+          <label>Ollama</label>
+          <div class="value"><span class="dot" id="ollamaDot"></span><span id="ollamaState">Checking…</span></div>
+        </div>
+        <div class="field">
+          <label for="ollamaModel">Vision model</label>
+          <div class="value">
+            <select id="ollamaModel"></select>
+            <button class="quiet" data-test="ollama">Test</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="autoSelect">Choose automatically</label>
+          <div class="value"><input type="checkbox" class="toggle" id="autoSelect" /></div>
+        </div>
+        <div class="field">
+          <label for="ollamaHost">Host</label>
+          <div class="value"><input id="ollamaHost" class="text" spellcheck="false" /></div>
+        </div>
+        <p class="note" id="pullHint"></p>
+      </section>
+
+      <section>
+        <h2>Cloud</h2>
+        <p class="note">Used in Hybrid and Cloud Fast. Keys are encrypted with your system keychain.</p>
+        <div class="field key" data-provider="groq">
+          <label>Groq <a data-link="https://console.groq.com/keys">get key</a></label>
+          <div class="value">
+            <input type="password" class="text" placeholder="gsk_…" spellcheck="false" />
+            <button class="quiet" data-save>Save</button>
+            <button class="quiet" data-test="groq">Test</button>
+          </div>
+        </div>
+        <div class="field key" data-provider="gemini">
+          <label>Gemini <a data-link="https://aistudio.google.com/apikey">get key</a></label>
+          <div class="value">
+            <input type="password" class="text" placeholder="AIza…" spellcheck="false" />
+            <button class="quiet" data-save>Save</button>
+            <button class="quiet" data-test="gemini">Test</button>
+          </div>
+        </div>
+        <div class="field key" data-provider="anthropic">
+          <label>Claude <a data-link="https://console.anthropic.com/settings/keys">get key</a></label>
+          <div class="value">
+            <input type="password" class="text" placeholder="sk-ant-…  (optional)" spellcheck="false" />
+            <button class="quiet" data-save>Save</button>
+            <button class="quiet" data-test="anthropic">Test</button>
+          </div>
+        </div>
+        <details>
+          <summary>Model names</summary>
+          <div class="field"><label for="groqModel">Groq</label><div class="value"><input id="groqModel" class="text" spellcheck="false" /></div></div>
+          <div class="field"><label for="geminiModel">Gemini</label><div class="value"><input id="geminiModel" class="text" spellcheck="false" /></div></div>
+          <div class="field"><label for="anthropicModel">Claude</label><div class="value"><input id="anthropicModel" class="text" spellcheck="false" /></div></div>
+          <div class="field"><label for="localTimeout">Hand over to cloud after</label><div class="value"><input id="localTimeout" class="text narrow" type="number" min="2" max="60" step="1" /> <span class="unit">s</span></div></div>
+        </details>
+      </section>
+
+      <section>
+        <h2>Voice</h2>
+        <div class="field">
+          <label>Listening</label>
+          <div class="value">
+            <div class="segmented small" id="listen">
+              <button data-v="hotkey">On hotkey</button>
+              <button data-v="always">Always</button>
+              <span class="thumb"></span>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="wakeWord">Wake word</label>
+          <div class="value"><input id="wakeWord" class="text narrow" spellcheck="false" /></div>
+        </div>
+        <div class="field">
+          <label for="whisperHost">Local whisper</label>
+          <div class="value"><span class="dot" id="whisperDot"></span><input id="whisperHost" class="text" spellcheck="false" /></div>
+        </div>
+        <p class="note" id="voiceNote"></p>
+      </section>
+
+      <section>
+        <h2>Keys</h2>
+        <div class="field">
+          <label>Summon</label>
+          <div class="value"><input class="text hotkey" id="hkSummon" readonly /></div>
+        </div>
+        <div class="field">
+          <label>Stop</label>
+          <div class="value"><input class="text hotkey" id="hkStop" readonly /></div>
+        </div>
+        <p class="note">Click a field and press the new combination. Esc, the Stop button, or moving the mouse yourself always stops Aether.</p>
+      </section>
+
+      <section>
+        <h2>Presence</h2>
+        <div class="field">
+          <label>Cursor speed</label>
+          <div class="value">
+            <div class="segmented small" id="cursorSpeed">
+              <button data-v="calm">Calm</button>
+              <button data-v="natural">Natural</button>
+              <button data-v="swift">Swift</button>
+              <button data-v="instant">Instant</button>
+              <span class="thumb"></span>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="liveView">Live view (watch the screen continuously)</label>
+          <div class="value"><input type="checkbox" class="toggle" id="liveView" /></div>
+        </div>
+        <div class="field">
+          <label for="reviewSeconds">Pause before sending or deleting</label>
+          <div class="value"><input id="reviewSeconds" class="text narrow" type="number" min="0" max="10" /> <span class="unit">s</span></div>
+        </div>
+        <div class="field">
+          <label for="cursorRing">Gold ring around the cursor while active</label>
+          <div class="value"><input type="checkbox" class="toggle" id="cursorRing" /></div>
+        </div>
+        <div class="field">
+          <label for="sound">Sound</label>
+          <div class="value"><input type="checkbox" class="toggle" id="sound" /></div>
+        </div>
+        <div class="field">
+          <label for="maxSteps">Steps before pausing</label>
+          <div class="value"><input id="maxSteps" class="text narrow" type="number" min="3" max="60" /></div>
+        </div>
+        <div class="field">
+          <label for="memFrames">Earlier screens shown to the model</label>
+          <div class="value"><input id="memFrames" class="text narrow" type="number" min="0" max="4" /></div>
+        </div>
+      </section>
+
+      <footer>
+        <a data-link="logs">Show logs</a>
+        <span id="savedNote" class="saved">Saved</span>
+        <button class="primary" id="finish" hidden>Start using Aether</button>
+      </footer>
+    </main>
+    <script src="settings.js"></script>
+  </body>
+</html>

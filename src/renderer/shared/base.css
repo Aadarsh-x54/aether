@@ -1,0 +1,50 @@
+/* Aether — shared visual language. Charcoal, off-white, one muted champagne accent. */
+:root {
+  --bg-0: #0f0f0f;
+  --bg-1: #161616;
+  --bg-2: #1d1d1d;
+  --line: rgba(255, 255, 255, 0.07);
+  --line-strong: rgba(255, 255, 255, 0.12);
+  --text: #ece9e3;
+  --text-2: rgba(236, 233, 227, 0.62);
+  --text-3: rgba(236, 233, 227, 0.38);
+  --gold: #c9b896;
+  --gold-soft: rgba(201, 184, 150, 0.22);
+  --gold-faint: rgba(201, 184, 150, 0.1);
+  --danger: #c99a8c;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --font: 'SF Pro Text', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --mono: 'SF Mono', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'ss01', 'cv11';
+  letter-spacing: 0.005em;
+  user-select: none;
+  cursor: default;
+}
+
+::selection {
+  background: var(--gold-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
